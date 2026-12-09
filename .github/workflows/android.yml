@@ -32,7 +32,7 @@ jobs:
           # Agar debug.keystore nahi hai to bana do
           if [ ! -f "debug.keystore" ]; then
             echo "Creating debug.keystore..."
-            keytool -genkey -v -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -d "CN=Android Debug,O=Android,C=US" -noprompt
+            keytool -genkeypair -v -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
           fi
           ls -lh debug.keystore
 
