@@ -24,15 +24,19 @@ jobs:
 
       - name: Unzip Project and Build APK
         run: |
-          ls -R
-          echo "--- Unzipping ---"
           unzip -o "*.zip" -d extracted
-          ls -R extracted | head -n 200
           PROJECT_DIR=$(find extracted -name "settings.gradle*" -type f | head -n 1 | xargs dirname)
           echo "Project found at $PROJECT_DIR"
           cd "$PROJECT_DIR"
+
+          # Agar debug.keystore nahi hai to bana do
+          if [ ! -f "debug.keystore" ]; then
+            echo "Creating debug.keystore..."
+            keytool -genkey -v -keystore debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -d "CN=Android Debug,O=Android,C=US" -noprompt
+          fi
+          ls -lh debug.keystore
+
           gradle assembleDebug
-          echo "--- APK Found ---"
           find . -name "*.apk" -type f
 
       - name: Upload APK
